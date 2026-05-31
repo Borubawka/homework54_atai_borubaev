@@ -69,3 +69,35 @@ def category_add_view(request):
     )
 
     return redirect('products')
+
+def categories_view(request):
+    categories = Category.objects.all()
+
+    return render(
+        request,
+        'shop/categories.html',
+        {
+            'categories': categories
+        }
+    )
+
+def category_edit_view(request, category_id):
+
+    category = Category.objects.get(id=category_id)
+
+    if request.method == 'GET':
+
+        return render(
+            request,
+            'shop/edit_category.html',
+            {
+                'category': category
+            }
+        )
+
+    category.title = request.POST.get('title')
+    category.description = request.POST.get('description')
+
+    category.save()
+
+    return redirect('categories')
