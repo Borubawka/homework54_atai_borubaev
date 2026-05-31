@@ -23,10 +23,37 @@ def product_view(request, product_id):
         }
     )
 
-
 def product_add_view(request):
-    return render(request, 'shop/add_product.html')
 
+    if request.method == 'GET':
+
+        categories = Category.objects.all()
+
+        return render(
+            request,
+            'shop/add_product.html',
+            {
+                'categories': categories
+            }
+        )
+
+    title = request.POST.get('title')
+    description = request.POST.get('description')
+    price = request.POST.get('price')
+    image = request.POST.get('image')
+    category_id = request.POST.get('category')
+
+    category = Category.objects.get(id=category_id)
+
+    product = Product.objects.create(
+        title=title,
+        description=description,
+        category=category,
+        price=price,
+        image=image
+    )
+
+    return redirect('product', product_id=product.id)
 
 def category_add_view(request):
 
