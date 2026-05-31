@@ -101,3 +101,11 @@ def category_edit_view(request, category_id):
     category.save()
 
     return redirect('categories')
+
+def category_delete_view(request, category_id):
+
+    category = Category.objects.get(id=category_id)
+
+    category.delete()
+
+    return redirect('categories')
