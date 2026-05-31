@@ -1,7 +1,17 @@
 from django.shortcuts import render
 
+from .models import Product
+
 def products_view(request):
-    return render(request, 'shop/products.html')
+    products = Product.objects.all()
+
+    return render(
+        request,
+        'shop/products.html',
+        {
+            'products': products
+        }
+    )
 
 def product_view(request, product_id):
     return render(request, 'shop/product.html')
