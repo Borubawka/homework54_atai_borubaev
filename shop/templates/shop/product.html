@@ -22,8 +22,10 @@
 
         <h1>{{ product.title }}</h1>
 
-        <p class="text-muted">
-            {{ product.category.title }}
+        <p>
+            <a href="{% url 'category_products' product.category.slug %}" class="text-decoration-none" >
+                {{ product.category.title }}
+            </a>
         </p>
 
         <h3 class="mb-3">

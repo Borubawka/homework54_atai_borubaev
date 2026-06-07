@@ -27,7 +27,8 @@ def products_view(request):
         'shop/products.html',
         {
             'products': products,
-            'search_form': search_form
+            'search_form': search_form,
+            'categories': Category.objects.all()
         }
     )
 
@@ -83,6 +84,7 @@ def product_add_view(request):
         'product',
         product_id=product.id
     )
+
 def category_add_view(request):
 
     if request.method == 'GET':
@@ -216,4 +218,44 @@ def product_edit_view(request, product_id):
     return redirect(
         'product',
         product_id=product.id
+    )
+
+def category_products_view(
+    request,
+    category_slug
+):
+    category = Category.objects.get(
+        slug=category_slug
+    )
+
+    products = Product.objects.filter(
+        category=category,
+        stock__gte=1
+    ).order_by(
+        'title'
+    )
+
+    search_form = SearchForm(
+        request.GET
+    )
+
+    if search_form.is_valid():
+
+        search = search_form.cleaned_data['search']
+
+        if search:
+
+            products = products.filter(
+                title__icontains=search
+            )
+
+    return render(
+        request,
+        'shop/products.html',
+        {
+            'products': products,
+            'search_form': search_form,
+            'category': category,
+            'categories': Category.objects.all()
+        }
     )

@@ -1,0 +1,39 @@
+<div class="col-md-6 mb-4">
+
+    <div class="card h-100">
+
+        <img
+            src="{{ product.image }}"
+            class="card-img-top"
+            style="height: 250px; object-fit: contain; background-color: white;"
+            alt="{{ product.title }}"
+        >
+
+        <div class="card-body">
+
+            <h4>{{ product.title }}</h4>
+
+            <p class="text-muted">
+
+                <a href="{% url 'category_products' product.category.slug %}">
+                    {{ product.category.title }}
+                </a>
+
+            </p>
+
+            <h5>
+                {{ product.price }} сом
+            </h5>
+
+            <a
+                href="{% url 'product' product.id %}"
+                class="btn btn-primary"
+            >
+                Подробнее
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
