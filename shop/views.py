@@ -2,7 +2,12 @@ from django.shortcuts import render, redirect
 from .models import Product, Category
 
 def products_view(request):
-    products = Product.objects.all()
+    products = Product.objects.filter(
+        stock__gte=1
+    ).order_by(
+        'category__title',
+        'title'
+    )
 
     return render(
         request,
@@ -13,7 +18,9 @@ def products_view(request):
     )
 
 def product_view(request, product_id):
-    product = Product.objects.get(id=product_id)
+    product = Product.objects.get(
+        id=product_id
+    )
 
     return render(
         request,
@@ -58,7 +65,10 @@ def product_add_view(request):
 def category_add_view(request):
 
     if request.method == 'GET':
-        return render(request, 'shop/add_category.html')
+        return render(
+            request,
+            'shop/add_category.html'
+        )
 
     title = request.POST.get('title')
     description = request.POST.get('description')
@@ -83,7 +93,9 @@ def categories_view(request):
 
 def category_edit_view(request, category_id):
 
-    category = Category.objects.get(id=category_id)
+    category = Category.objects.get(
+        id=category_id
+    )
 
     if request.method == 'GET':
 
@@ -104,7 +116,9 @@ def category_edit_view(request, category_id):
 
 def category_delete_view(request, category_id):
 
-    category = Category.objects.get(id=category_id)
+    category = Category.objects.get(
+        id=category_id
+    )
 
     category.delete()
 
@@ -112,15 +126,20 @@ def category_delete_view(request, category_id):
 
 def product_delete_view(request, product_id):
 
-    product = Product.objects.get(id=product_id)
+    product = Product.objects.get(
+        id=product_id
+    )
 
     product.delete()
 
     return redirect('products')
 
+
 def product_edit_view(request, product_id):
 
-    product = Product.objects.get(id=product_id)
+    product = Product.objects.get(
+        id=product_id
+    )
 
     if request.method == 'GET':
 
@@ -141,8 +160,13 @@ def product_edit_view(request, product_id):
     product.image = request.POST.get('image')
 
     category_id = request.POST.get('category')
-    product.category = Category.objects.get(id=category_id)
+    product.category = Category.objects.get(
+        id=category_id
+    )
 
     product.save()
 
-    return redirect('product', product_id=product.id)
+    return redirect(
+        'product',
+        product_id=product.id
+    )

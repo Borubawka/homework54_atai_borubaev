@@ -38,9 +38,14 @@ class Product(models.Model):
     )
 
     price = models.DecimalField(
-        max_digits=10,
+        max_digits=7,
         decimal_places=2,
         verbose_name='Стоимость'
+    )
+
+    stock = models.PositiveIntegerField(
+        default=0,
+        verbose_name='Остаток'
     )
 
     image = models.URLField(
