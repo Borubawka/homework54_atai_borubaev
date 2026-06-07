@@ -1,26 +1,26 @@
-﻿[
+[
 {
     "model": "shop.category",
     "pk": 1,
     "fields": {
-        "title": "���������",
-        "description": "��������� ��� ��������"
+        "title": "Шлагбаумы",
+        "description": "Шлагбаумы для парковок"
     }
 },
 {
     "model": "shop.category",
     "pk": 2,
     "fields": {
-        "title": "���������",
-        "description": "��������� ��� ������� �����"
+        "title": "Турникеты",
+        "description": "Турникеты для входных групп"
     }
 },
 {
     "model": "shop.category",
     "pk": 3,
     "fields": {
-        "title": "����",
-        "description": "������� �������� � ���������� ��������"
+        "title": "СКУД",
+        "description": "Система Котроля и Управления Доступом"
     }
 },
 {
@@ -28,10 +28,11 @@
     "pk": 1,
     "fields": {
         "title": "Hikvision DS-TMG4B0",
-        "description": "�������������� �������� Hikvision ��� ����������� ������ � ������ ����������.\r\n������������ ���������� � ��������� ������������� �������.\r\n�������� ��� ��������, ������-������� � ����� ����������.",
+        "description": "Автоматический шлагбаум Hikvision для организации въезда и выезда транспорта.\r\nПоддерживает интеграцию с системами распознавания номеров.\r\nПодходит для парковок, бизнес-центров и жилых комплексов.",
         "category": 1,
         "created_at": "2026-05-31T16:06:33.714Z",
         "price": "85000.00",
+        "stock": 3,
         "image": "https://assets.hikvision.com/prd/normal/all/image/m000069561/%E6%AD%A3%E8%A7%86%E5%9B%BE12.png?eo-img.format=webp"
     }
 },
@@ -40,10 +41,11 @@
     "pk": 2,
     "fields": {
         "title": "Karsun Barrier Gate",
-        "description": "�������������� �������� Karsun ��� �������� ������� ����������.\r\n������������ �� ��������� � ������������ ��������.\r\n������������ ������������� ����������.",
+        "description": "Автоматический шлагбаум Karsun для контроля доступа транспорта.\r\nИспользуется на парковках и промышленных объектах.\r\nПоддерживает дистанционное управление.",
         "category": 1,
         "created_at": "2026-05-31T16:12:44.081Z",
         "price": "65000.00",
+        "stock": 10,
         "image": "https://www.karsunaccess.com/wp-content/uploads/2023/07/KS-DZ0024%E9%80%8F%E6%98%8E%E5%9B%BE.png"
     }
 },
@@ -52,35 +54,51 @@
     "pk": 3,
     "fields": {
         "title": "Hikvision DS-K3B801",
-        "description": "������-�������� Hikvision ��� ����������� �������� �������.\r\n������������� �� ���� � ��������������� ���������.\r\n�������� ��� ������ � �����������.",
+        "description": "Трипод-турникет Hikvision для организации контроля прохода.\r\nИнтегрируется со СКУД и биометрическими системами.\r\nПодходит для офисов и предприятий.",
         "category": 2,
         "created_at": "2026-05-31T16:14:24.682Z",
-        "price": "120000.00",
+        "price": "99000.00",
+        "stock": 7,
         "image": "https://assets.hikvision.com/prd/normal/all/image/m000073489/G200-%E5%8F%8C%E5%90%91%E8%AF%BB%E5%8D%A1%E5%99%A8.png?eo-img.format=webp"
-    }
-},
-{
-    "model": "shop.product",
-    "pk": 4,
-    "fields": {
-        "title": "Karsun Tripod Turnstile",
-        "description": "�������� Karsun ��� �������� ������� ��������� � �����������.\r\n������������ ����������� ������������ ���� �������.\r\n�������� ��� ������-������� � ��������������� ����������.",
-        "category": 2,
-        "created_at": "2026-05-31T16:15:18.916Z",
-        "price": "98000.00",
-        "image": "https://www.karsunaccess.com/wp-content/uploads/2024/03/JS-SGZ001%E9%80%8F%E6%98%8E%E5%9B%BE-1-768x768.webp"
     }
 },
 {
     "model": "shop.product",
     "pk": 5,
     "fields": {
-        "title": "�������� ������������� ��� HIKVISION DS-K1T672MW",
-        "description": "�������� ������������� ��� ��� �������� �������",
+        "title": "Терминал распознавания лиц HIKVISION DS-K1T672MW",
+        "description": "Терминал распознавания лиц для контроля доступа",
         "category": 3,
         "created_at": "2026-05-31T16:50:46.914Z",
         "price": "45000.00",
+        "stock": 12,
         "image": "https://www.delta.kg/images/detailed/4843/31401.jpg"
+    }
+},
+{
+    "model": "shop.product",
+    "pk": 8,
+    "fields": {
+        "title": "Test",
+        "description": "sfdsfsf",
+        "category": 1,
+        "created_at": "2026-05-31T18:01:33.229Z",
+        "price": "7878.00",
+        "stock": 0,
+        "image": "https://www.solawoodflowers.com/cdn/shop/files/custom-large-bouquet-243625-948819.jpg?crop=center&height=540&v=1730789103&width=540"
+    }
+},
+{
+    "model": "shop.product",
+    "pk": 9,
+    "fields": {
+        "title": "Karsun Tripod Turnstile",
+        "description": "Трипод-турникет Karsun для организации контроля прохода.\r\nИнтегрируется со СКУД и биометрическими системами.\r\nПодходит для офисов и предприятий.",
+        "category": 2,
+        "created_at": "2026-06-07T16:15:13.924Z",
+        "price": "98000.00",
+        "stock": 7,
+        "image": "https://www.karsunaccess.com/wp-content/uploads/2024/03/JS-SGZ001%E9%80%8F%E6%98%8E%E5%9B%BE-1-768x768.webp"
     }
 }
 ]
