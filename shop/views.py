@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect
 from .models import Product, Category
-from .forms import ProductForm
+from .forms import ProductForm, SearchForm
+
 def products_view(request):
     products = Product.objects.filter(
         stock__gte=1
@@ -9,11 +10,24 @@ def products_view(request):
         'title'
     )
 
+    search_form = SearchForm(request.GET)
+
+    if search_form.is_valid():
+
+        search = search_form.cleaned_data['search']
+
+        if search:
+
+            products = products.filter(
+                title__icontains=search
+            )
+
     return render(
         request,
         'shop/products.html',
         {
-            'products': products
+            'products': products,
+            'search_form': search_form
         }
     )
 

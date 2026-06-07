@@ -33,3 +33,9 @@ class ProductForm(forms.Form):
     image = forms.URLField(
         label='Изображение'
     )
+
+class SearchForm(forms.Form):
+     search = forms.CharField(
+        required=False,
+        label='Поиск'
+    )
