@@ -2,7 +2,6 @@
 {% block title %}
 Edit Product
 {% endblock %}
-
 {% block content %}
 
 <div class="row justify-content-center">
@@ -14,79 +13,12 @@ Edit Product
 
             {% csrf_token %}
 
-            <div class="mb-3">
-                <label class="form-label">Title</label>
+            {{ form.as_p }}
 
-                <input
-                        type="text"
-                        name="title"
-                        class="form-control"
-                        value="{{ product.title }}"
-                        required
-                >
-            </div>
-
-            <div class="mb-3">
-                <label class="form-label">Price</label>
-
-                <input
-                        type="number"
-                        name="price"
-                        class="form-control"
-                        value="{{ product.price }}"
-                        required
-                >
-            </div>
-
-            <div class="mb-3">
-                <label class="form-label">Image URL</label>
-
-                <input
-                        type="url"
-                        name="image"
-                        class="form-control"
-                        value="{{ product.image }}"
-                        required
-                >
-            </div>
-
-            <div class="mb-3">
-                <label class="form-label">Category</label>
-
-                <select
-                        name="category"
-                        class="form-select"
-                        required
-                >
-
-                    {% for category in categories %}
-
-                        <option
-                            value="{{ category.id }}"
-                            {% if category.id == product.category.id %}
-                                selected
-                            {% endif %}
-                        >
-                            {{ category.title }}
-                        </option>
-
-                    {% endfor %}
-
-                </select>
-
-            </div>
-
-            <div class="mb-3">
-                <label class="form-label">Description</label>
-
-                <textarea
-                        name="description"
-                        class="form-control"
-                        rows="5"
-                >{{ product.description }}</textarea>
-            </div>
-
-            <button type="submit" class="btn btn-primary">
+            <button
+                    type="submit"
+                    class="btn btn-primary"
+            >
                 Save Product
             </button>
 

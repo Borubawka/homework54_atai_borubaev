@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect
 from .models import Product, Category
-
+from .forms import ProductForm
 def products_view(request):
     products = Product.objects.filter(
         stock__gte=1
@@ -34,34 +34,41 @@ def product_add_view(request):
 
     if request.method == 'GET':
 
-        categories = Category.objects.all()
+        form = ProductForm()
 
         return render(
             request,
             'shop/add_product.html',
             {
-                'categories': categories
+                'form': form
             }
         )
 
-    title = request.POST.get('title')
-    description = request.POST.get('description')
-    price = request.POST.get('price')
-    image = request.POST.get('image')
-    category_id = request.POST.get('category')
+    form = ProductForm(request.POST)
 
-    category = Category.objects.get(id=category_id)
+    if not form.is_valid():
+
+        return render(
+            request,
+            'shop/add_product.html',
+            {
+                'form': form
+            }
+        )
 
     product = Product.objects.create(
-        title=title,
-        description=description,
-        category=category,
-        price=price,
-        image=image
+        title=form.cleaned_data['title'],
+        description=form.cleaned_data['description'],
+        category=form.cleaned_data['category'],
+        price=form.cleaned_data['price'],
+        stock=form.cleaned_data['stock'],
+        image=form.cleaned_data['image']
     )
 
-    return redirect('product', product_id=product.id)
-
+    return redirect(
+        'product',
+        product_id=product.id
+    )
 def category_add_view(request):
 
     if request.method == 'GET':
@@ -130,10 +137,19 @@ def product_delete_view(request, product_id):
         id=product_id
     )
 
-    product.delete()
+    if request.method == 'POST':
 
-    return redirect('products')
+        product.delete()
 
+        return redirect('products')
+
+    return render(
+        request,
+        'shop/delete_product.html',
+        {
+            'product': product
+        }
+    )
 
 def product_edit_view(request, product_id):
 
@@ -143,26 +159,43 @@ def product_edit_view(request, product_id):
 
     if request.method == 'GET':
 
-        categories = Category.objects.all()
+        form = ProductForm(
+            initial={
+                'title': product.title,
+                'description': product.description,
+                'category': product.category,
+                'price': product.price,
+                'stock': product.stock,
+                'image': product.image
+            }
+        )
 
         return render(
             request,
             'shop/edit_product.html',
             {
-                'product': product,
-                'categories': categories
+                'form': form
             }
         )
 
-    product.title = request.POST.get('title')
-    product.description = request.POST.get('description')
-    product.price = request.POST.get('price')
-    product.image = request.POST.get('image')
+    form = ProductForm(request.POST)
 
-    category_id = request.POST.get('category')
-    product.category = Category.objects.get(
-        id=category_id
-    )
+    if not form.is_valid():
+
+        return render(
+            request,
+            'shop/edit_product.html',
+            {
+                'form': form
+            }
+        )
+
+    product.title = form.cleaned_data['title']
+    product.description = form.cleaned_data['description']
+    product.category = form.cleaned_data['category']
+    product.price = form.cleaned_data['price']
+    product.stock = form.cleaned_data['stock']
+    product.image = form.cleaned_data['image']
 
     product.save()
 
