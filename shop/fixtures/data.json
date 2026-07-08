@@ -4,6 +4,7 @@
     "pk": 1,
     "fields": {
         "title": "Шлагбаумы",
+        "slug": "shlagbaumy",
         "description": "Шлагбаумы для парковок"
     }
 },
@@ -12,6 +13,7 @@
     "pk": 2,
     "fields": {
         "title": "Турникеты",
+        "slug": "turnikety",
         "description": "Турникеты для входных групп"
     }
 },
@@ -20,6 +22,7 @@
     "pk": 3,
     "fields": {
         "title": "СКУД",
+        "slug": "skud",
         "description": "Система Котроля и Управления Доступом"
     }
 },
