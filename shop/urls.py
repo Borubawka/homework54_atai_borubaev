@@ -13,6 +13,7 @@ from .views import (
     cart_view,
     cart_add_view,
     cart_delete_view,
+    OrderCreateView,
 )
 
 urlpatterns = [
@@ -29,4 +30,6 @@ urlpatterns = [
     path('cart/', cart_view, name='cart'),
     path('cart/add/<int:product_id>/', cart_add_view, name='cart_add'),
     path('cart/<int:cart_id>/delete/', cart_delete_view, name='cart_delete'),
+    path('order/create/', OrderCreateView.as_view(), name='order_create',
+    ),
 ]

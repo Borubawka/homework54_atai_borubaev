@@ -7,8 +7,15 @@ from django.views.generic import (
     UpdateView,
     DeleteView,
 )
-from .forms import ProductForm, SearchForm
-from .models import (Product, Category, Cart,)
+from django.http import HttpResponseRedirect
+from .forms import (ProductForm, SearchForm, OrderForm,)
+from .models import (
+    Product,
+    Category,
+    Cart,
+    Order,
+    OrderItem,
+)
 from decimal import Decimal
 
 class ProductListView(ListView):
@@ -259,3 +266,31 @@ def cart_delete_view(request, cart_id):
         cart_item.delete()
 
     return redirect('cart')
+
+class OrderCreateView(CreateView):
+    model = Order
+    form_class = OrderForm
+    template_name = 'shop/order_create.html'
+
+    def form_valid(self, form):
+
+        response = super().form_valid(form)
+
+        cart_items = Cart.objects.select_related(
+            'product'
+        )
+
+        for item in cart_items:
+
+            OrderItem.objects.create(
+                order=self.object,
+                product=item.product,
+                quantity=item.quantity,
+            )
+
+        cart_items.delete()
+
+        return response
+
+    def get_success_url(self):
+        return reverse_lazy('products')

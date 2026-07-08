@@ -1,0 +1,33 @@
+{% extends 'shop/base.html' %}
+{% block title %}
+Order
+{% endblock %}
+{% block content %}
+
+<h1 class="mb-4">
+    Оформление заказа
+</h1>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button
+        type="submit"
+        class="btn btn-success"
+    >
+        Подтвердить заказ
+    </button>
+
+    <a
+        href="{% url 'cart' %}"
+        class="btn btn-secondary"
+    >
+        Назад
+    </a>
+
+</form>
+
+{% endblock %}
