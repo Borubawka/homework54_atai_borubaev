@@ -8,7 +8,8 @@ from django.views.generic import (
     DeleteView,
 )
 from .forms import ProductForm, SearchForm
-from .models import Product, Category
+from .models import (Product, Category, Cart,)
+from decimal import Decimal
 
 class ProductListView(ListView):
     model = Product
@@ -178,3 +179,83 @@ class ProductDeleteView(DeleteView):
 
     def get_success_url(self):
         return reverse_lazy('products')
+
+def cart_view(request):
+
+    cart_items = Cart.objects.select_related(
+        'product'
+    )
+
+    total_price = Decimal('0')
+
+    for item in cart_items:
+        item.total = item.product.price * item.quantity
+        total_price += item.total
+
+    return render(
+        request,
+        'shop/cart.html',
+        {
+            'cart_items': cart_items,
+            'total_price': total_price,
+        }
+    )
+
+def cart_add_view(request, product_id):
+
+    if request.method != 'POST':
+        return redirect(
+            request.META.get(
+                'HTTP_REFERER',
+                'products'
+            )
+        )
+
+    product = get_object_or_404(
+        Product,
+        id=product_id
+    )
+
+    if product.stock == 0:
+        return redirect(
+            request.META.get(
+                'HTTP_REFERER',
+                'products'
+            )
+        )
+
+    cart_item = Cart.objects.filter(
+        product=product
+    ).first()
+
+    if cart_item:
+
+        if cart_item.quantity < product.stock:
+            cart_item.quantity += 1
+            cart_item.save()
+
+    else:
+
+        Cart.objects.create(
+            product=product,
+            quantity=1
+        )
+
+    return redirect(
+        request.META.get(
+            'HTTP_REFERER',
+            'products'
+        )
+    )
+
+def cart_delete_view(request, cart_id):
+
+    cart_item = get_object_or_404(
+        Cart,
+        id=cart_id
+    )
+
+    if request.method == 'POST':
+        cart_item.delete()
+
+    return redirect('cart')

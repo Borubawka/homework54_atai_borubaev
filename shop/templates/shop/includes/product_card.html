@@ -25,12 +25,33 @@
                 {{ product.price }} сом
             </h5>
 
+            <p class="text-muted">
+                Остаток: {{ product.stock }}
+            </p>
+
             <a
                 href="{% url 'product' product.id %}"
                 class="btn btn-primary"
             >
                 Подробнее
             </a>
+
+            <form
+                method="post"
+                action="{% url 'cart_add' product.id %}"
+                class="d-inline"
+            >
+
+                {% csrf_token %}
+
+                <button
+                    type="submit"
+                    class="btn btn-success"
+                >
+                    В корзину
+                </button>
+
+            </form>
 
         </div>
 

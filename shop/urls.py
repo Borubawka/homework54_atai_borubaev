@@ -10,6 +10,9 @@ from .views import (
     category_edit_view,
     category_delete_view,
     category_products_view,
+    cart_view,
+    cart_add_view,
+    cart_delete_view,
 )
 
 urlpatterns = [
@@ -23,4 +26,7 @@ urlpatterns = [
     path('categories/add/', category_add_view, name='category_add'),
     path('categories/<int:category_id>/edit/', category_edit_view, name='category_edit'),
     path('categories/<int:category_id>/delete/', category_delete_view, name='category_delete'),
+    path('cart/', cart_view, name='cart'),
+    path('cart/add/<int:product_id>/', cart_add_view, name='cart_add'),
+    path('cart/<int:cart_id>/delete/', cart_delete_view, name='cart_delete'),
 ]

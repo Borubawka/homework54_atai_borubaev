@@ -1,9 +1,7 @@
 {% extends 'shop/base.html' %}
-
 {% block title %}
 {{ product.title }}
 {% endblock %}
-
 {% block content %}
 
 <div class="row">
@@ -20,17 +18,29 @@
 
     <div class="col-md-7">
 
-        <h1>{{ product.title }}</h1>
+        <h1>
+            {{ product.title }}
+        </h1>
 
         <p>
-            <a href="{% url 'category_products' product.category.slug %}" class="text-decoration-none" >
+
+            <a
+                href="{% url 'category_products' product.category.slug %}"
+                class="text-decoration-none"
+            >
                 {{ product.category.title }}
             </a>
+
         </p>
 
         <h3 class="mb-3">
             {{ product.price }} сом
         </h3>
+
+        <p>
+            <strong>Остаток:</strong>
+            {{ product.stock }}
+        </p>
 
         <p>
             {{ product.description }}
@@ -41,16 +51,35 @@
             {{ product.created_at|date:"d.m.Y H:i" }}
         </p>
 
-    </div>
+        <form
+            method="post"
+            action="{% url 'cart_add' product.id %}"
+            class="mb-3"
+        >
 
-    <div class="mt-3">
+            {% csrf_token %}
 
-        <a href="{% url 'product_edit' product.id %}" class="btn btn-primary">
-        Edit
+            <button
+                type="submit"
+                class="btn btn-success"
+            >
+                В корзину
+            </button>
+
+        </form>
+
+        <a
+            href="{% url 'product_edit' product.id %}"
+            class="btn btn-primary"
+        >
+            Edit
         </a>
 
-        <a href="{% url 'product_delete' product.id %}" class="btn btn-danger">
-        Delete
+        <a
+            href="{% url 'product_delete' product.id %}"
+            class="btn btn-danger"
+        >
+            Delete
         </a>
 
     </div>
