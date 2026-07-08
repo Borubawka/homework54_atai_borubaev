@@ -44,6 +44,15 @@
 
                 {% csrf_token %}
 
+                <input
+                    type="number"
+                    name="quantity"
+                    value="1"
+                    min="1"
+                    class="form-control d-inline"
+                    style="width: 80px;"
+                >
+
                 <button
                     type="submit"
                     class="btn btn-success"

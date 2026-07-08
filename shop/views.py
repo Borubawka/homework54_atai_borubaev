@@ -209,7 +209,6 @@ def cart_view(request):
     )
 
 def cart_add_view(request, product_id):
-
     if request.method != 'POST':
         return redirect(
             request.META.get(
@@ -231,21 +230,42 @@ def cart_add_view(request, product_id):
             )
         )
 
+    quantity = request.POST.get(
+        'quantity',
+        1
+    )
+
+    try:
+        quantity = int(quantity)
+    except ValueError:
+        quantity = 1
+
+    if quantity < 1:
+        quantity = 1
+
     cart_item = Cart.objects.filter(
         product=product
     ).first()
 
     if cart_item:
 
-        if cart_item.quantity < product.stock:
-            cart_item.quantity += 1
-            cart_item.save()
+        new_quantity = cart_item.quantity + quantity
+
+        if new_quantity > product.stock:
+            cart_item.quantity = product.stock
+        else:
+            cart_item.quantity = new_quantity
+
+        cart_item.save()
 
     else:
 
+        if quantity > product.stock:
+            quantity = product.stock
+
         Cart.objects.create(
             product=product,
-            quantity=1
+            quantity=quantity
         )
 
     return redirect(
@@ -256,14 +276,21 @@ def cart_add_view(request, product_id):
     )
 
 def cart_delete_view(request, cart_id):
-
     cart_item = get_object_or_404(
         Cart,
         id=cart_id
     )
 
     if request.method == 'POST':
-        cart_item.delete()
+
+        if cart_item.quantity > 1:
+
+            cart_item.quantity -= 1
+            cart_item.save()
+
+        else:
+
+            cart_item.delete()
 
     return redirect('cart')
 
