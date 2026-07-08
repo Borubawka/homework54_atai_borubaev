@@ -1,5 +1,6 @@
 from django.db import models
 from django.utils.text import slugify
+from django.urls import reverse
 
 class Category(models.Model):
     title = models.CharField(
@@ -65,6 +66,14 @@ class Product(models.Model):
     image = models.URLField(
         verbose_name='Изображение'
     )
+
+    def get_absolute_url(self):
+        return reverse(
+            'product',
+            kwargs={
+                'product_id': self.pk
+            }
+        )
 
     def __str__(self):
         return self.title

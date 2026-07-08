@@ -1,89 +1,57 @@
-from django.shortcuts import render, redirect
-from .models import Product, Category
+from django.shortcuts import render, redirect, get_object_or_404
+from django.urls import reverse_lazy
+from django.views.generic import (
+    ListView,
+    DetailView,
+    CreateView,
+    UpdateView,
+    DeleteView,
+)
 from .forms import ProductForm, SearchForm
+from .models import Product, Category
 
-def products_view(request):
-    products = Product.objects.filter(
-        stock__gte=1
-    ).order_by(
-        'category__title',
-        'title'
-    )
+class ProductListView(ListView):
+    model = Product
+    template_name = 'shop/products.html'
+    context_object_name = 'products'
+    paginate_by = 4
 
-    search_form = SearchForm(request.GET)
-
-    if search_form.is_valid():
-
-        search = search_form.cleaned_data['search']
-
-        if search:
-
-            products = products.filter(
-                title__icontains=search
-            )
-
-    return render(
-        request,
-        'shop/products.html',
-        {
-            'products': products,
-            'search_form': search_form,
-            'categories': Category.objects.all()
-        }
-    )
-
-def product_view(request, product_id):
-    product = Product.objects.get(
-        id=product_id
-    )
-
-    return render(
-        request,
-        'shop/product.html',
-        {
-            'product': product
-        }
-    )
-
-def product_add_view(request):
-
-    if request.method == 'GET':
-
-        form = ProductForm()
-
-        return render(
-            request,
-            'shop/add_product.html',
-            {
-                'form': form
-            }
+    def get_queryset(self):
+        queryset = Product.objects.filter(
+            stock__gte=1
+        ).order_by(
+            'category__title',
+            'title'
         )
 
-    form = ProductForm(request.POST)
-
-    if not form.is_valid():
-
-        return render(
-            request,
-            'shop/add_product.html',
-            {
-                'form': form
-            }
+        self.search_form = SearchForm(
+            self.request.GET
         )
 
-    product = Product.objects.create(
-        title=form.cleaned_data['title'],
-        description=form.cleaned_data['description'],
-        category=form.cleaned_data['category'],
-        price=form.cleaned_data['price'],
-        stock=form.cleaned_data['stock'],
-        image=form.cleaned_data['image']
-    )
+        if self.search_form.is_valid():
 
-    return redirect(
-        'product',
-        product_id=product.id
-    )
+            search = self.search_form.cleaned_data['search']
+
+            if search:
+                queryset = queryset.filter(
+                    title__icontains=search
+                )
+
+        return queryset
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        context['search_form'] = self.search_form
+        context['categories'] = Category.objects.all()
+
+        return context
+
+class ProductDetailView(DetailView):
+    model = Product
+    template_name = 'shop/product.html'
+    context_object_name = 'product'
+    pk_url_kwarg = 'product_id'
 
 def category_add_view(request):
 
@@ -116,7 +84,8 @@ def categories_view(request):
 
 def category_edit_view(request, category_id):
 
-    category = Category.objects.get(
+    category = get_object_or_404(
+        Category,
         id=category_id
     )
 
@@ -139,7 +108,8 @@ def category_edit_view(request, category_id):
 
 def category_delete_view(request, category_id):
 
-    category = Category.objects.get(
+    category = get_object_or_404(
+        Category,
         id=category_id
     )
 
@@ -147,84 +117,12 @@ def category_delete_view(request, category_id):
 
     return redirect('categories')
 
-def product_delete_view(request, product_id):
-
-    product = Product.objects.get(
-        id=product_id
-    )
-
-    if request.method == 'POST':
-
-        product.delete()
-
-        return redirect('products')
-
-    return render(
-        request,
-        'shop/delete_product.html',
-        {
-            'product': product
-        }
-    )
-
-def product_edit_view(request, product_id):
-
-    product = Product.objects.get(
-        id=product_id
-    )
-
-    if request.method == 'GET':
-
-        form = ProductForm(
-            initial={
-                'title': product.title,
-                'description': product.description,
-                'category': product.category,
-                'price': product.price,
-                'stock': product.stock,
-                'image': product.image
-            }
-        )
-
-        return render(
-            request,
-            'shop/edit_product.html',
-            {
-                'form': form
-            }
-        )
-
-    form = ProductForm(request.POST)
-
-    if not form.is_valid():
-
-        return render(
-            request,
-            'shop/edit_product.html',
-            {
-                'form': form
-            }
-        )
-
-    product.title = form.cleaned_data['title']
-    product.description = form.cleaned_data['description']
-    product.category = form.cleaned_data['category']
-    product.price = form.cleaned_data['price']
-    product.stock = form.cleaned_data['stock']
-    product.image = form.cleaned_data['image']
-
-    product.save()
-
-    return redirect(
-        'product',
-        product_id=product.id
-    )
-
 def category_products_view(
     request,
     category_slug
 ):
-    category = Category.objects.get(
+    category = get_object_or_404(
+        Category,
         slug=category_slug
     )
 
@@ -259,3 +157,24 @@ def category_products_view(
             'categories': Category.objects.all()
         }
     )
+
+class ProductCreateView(CreateView):
+    model = Product
+    form_class = ProductForm
+    template_name = 'shop/add_product.html'
+
+class ProductUpdateView(UpdateView):
+    model = Product
+    form_class = ProductForm
+    template_name = 'shop/edit_product.html'
+    context_object_name = 'product'
+    pk_url_kwarg = 'product_id'
+
+class ProductDeleteView(DeleteView):
+    model = Product
+    template_name = 'shop/delete_product.html'
+    context_object_name = 'product'
+    pk_url_kwarg = 'product_id'
+
+    def get_success_url(self):
+        return reverse_lazy('products')
